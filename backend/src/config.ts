@@ -1,5 +1,7 @@
 import 'dotenv/config';
 
+const DEFAULT_JWT_SECRET = 'change-me-to-a-long-random-string';
+
 export interface Config {
   port: number;
   jwtSecret: string;
@@ -10,14 +12,17 @@ export interface Config {
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const jwtSecret = env.JWT_SECRET;
-  if (
-  !jwtSecret ||
-  jwtSecret.length < 16 ||
-  jwtSecret === 'change-me-to-a-long-random-string'
-) {
-  throw new Error('JWT_SECRET must be a secure, non-default string of at least 16 characters');
 
+  if (
+    !jwtSecret ||
+    jwtSecret.length < 16 ||
+    jwtSecret === DEFAULT_JWT_SECRET
+  ) {
+    throw new Error(
+      'JWT_SECRET must be a secure, non-default string of at least 16 characters'
+    );
   }
+
   return {
     port: Number(env.PORT ?? 4000),
     jwtSecret,
