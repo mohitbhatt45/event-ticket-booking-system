@@ -1,4 +1,4 @@
-import type {
+import type {  /// <reference types="vite/client" />
   Booking,
   BookingWithEvent,
   EventFilters,
@@ -34,7 +34,7 @@ export const setUnauthorizedHandler = (handler: (() => void) | null) => {
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${import.meta.env.VITE_API_URL || ''}/api${path}`, {
       method,
       headers: {
         ...(body !== undefined && { 'Content-Type': 'application/json' }),
