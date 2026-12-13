@@ -15,4 +15,11 @@ describe('loadConfig', () => {
     const config = loadConfig({ JWT_SECRET: 'a-sufficiently-long-secret', PORT: '8080' });
     expect(config.port).toBe(8080);
   });
+    it('rejects the default example JWT secret', () => {
+    expect(() =>
+      loadConfig({
+        JWT_SECRET: 'change-me-to-a-long-random-string',
+      })
+    ).toThrow(/JWT_SECRET/);
+  });
 });
