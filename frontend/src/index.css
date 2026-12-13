@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-stub;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-md border border-ink/20 bg-white px-3 py-2 text-sm placeholder:text-ink-faint
+      focus:border-stub focus:outline-none focus:ring-2 focus:ring-stub/30;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-colors
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-stub text-white hover:bg-stub-dark disabled:hover:bg-stub;
+  }
+  .btn-quiet {
+    @apply btn border border-ink/20 bg-white text-ink hover:bg-ink/5;
+  }
+  .btn-danger {
+    @apply btn border border-bad/30 bg-white text-bad hover:bg-bad-tint;
+  }
+  /*
+   * Ticket stub: the card is split into a body and a stub by a dashed
+   * perforation, with half-circle notches punched out of both edges.
+   */
+  .ticket {
+    --notch: 10px;
+    background:
+      radial-gradient(circle at var(--notch-x, 100%) 0, #eef1f7 var(--notch), transparent calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+      radial-gradient(circle at var(--notch-x, 100%) 100%, #eef1f7 var(--notch), transparent calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat,
+      #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
