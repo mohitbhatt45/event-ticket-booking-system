@@ -51,9 +51,9 @@ The automated test suite was executed during project review.
 
 | Test Suite | Passed |
 |------------|--------|
-| Backend    | 86     |
+| Backend    | 87    |
 | Frontend   | 28     |
-| Total      | 114    |
+| Total      | 115  |
 
 ## 4. AI Usage Transparency
 
