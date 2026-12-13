@@ -1,6 +1,20 @@
 # Stubs: Event Ticket Booking System
 
 A full-stack event ticketing app built for the Incubyte TDD kata. Users register, browse and search upcoming events, book a chosen number of tickets and cancel before the event starts. Admins create, edit and delete events and add seats.
+## Live Demo
+
+- [Live Application](https://event-ticket-booking-frontend-d1s2.onrender.com)
+- [Backend Health Check](https://event-ticket-booking-system-hqk2.onrender.com/api/health)
+
+### Hosting
+
+- Frontend: Render Static Site
+- Backend: Render Web Service
+- Database: SQLite
+
+Note: The application is hosted on Render's free tier.
+The first request may take up to a minute after inactivity.
+Demo data may reset after a server restart or redeployment.
 
 - **Backend:** Node.js, TypeScript, Express 5, SQLite (file-backed, Node built-in `node:sqlite`, no native build), JWT auth, Zod validation, Jest + Supertest
 - **Frontend:** React 19, Vite, Tailwind CSS, React Router, Vitest + Testing Library
